@@ -11,8 +11,8 @@ RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover 
 1. Clone the repository and open the Xcode project.
 
    ```sh
-   git clone https://github.com/akhilanandsirra/RecipeExplorer.git
-   cd RecipeExplorer
+   git clone https://github.com/akhilanandsirra/RecipeExplorer-Practice.git
+   cd RecipeExplorer-Practice
    open RecipeExplorer.xcodeproj
    ```
 
