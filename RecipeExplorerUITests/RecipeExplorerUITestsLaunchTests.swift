@@ -1,13 +1,13 @@
 //
-//  RestaurantExplorerUITestsLaunchTests.swift
-//  RestaurantExplorerUITests
+//  RecipeExplorerUITestsLaunchTests.swift
+//  RecipeExplorerUITests
 //
 //  Created by Akhil Anand Sirra on 26/11/26.
 //
 
 import XCTest
 
-final class RestaurantExplorerUITestsLaunchTests: XCTestCase {
+final class RecipeExplorerUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

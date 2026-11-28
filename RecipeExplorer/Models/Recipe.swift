@@ -1,20 +1,20 @@
 //
-//  Restaurant.swift
-//  RestaurantExplorer
+//  Recipe.swift
+//  RecipeExplorer
 //
 //  Created by Akhil Anand Sirra on 26/11/26.
 //
 
 import Foundation
 
-struct RestaurantResponse: Decodable {
-    let recipes: [Restaurant]
+struct RecipeResponse: Decodable {
+    let recipes: [Recipe]
     let total: Int
     let skip: Int
     let limit: Int
 }
 
-struct Restaurant: Decodable, Identifiable {
+struct Recipe: Decodable, Identifiable {
     let id: Int
     let name: String
     let image: String
@@ -28,8 +28,8 @@ struct Restaurant: Decodable, Identifiable {
     }
 }
 
-extension Restaurant {
-    static let mock = Restaurant(
+extension Recipe {
+    static let mock = Recipe(
         id: 1,
         name: "Margherita Pizza",
         image: "https://cdn.dummyjson.com/recipe-images/1.webp",

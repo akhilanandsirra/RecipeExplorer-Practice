@@ -1,6 +1,6 @@
 //
-//  RestaurantRowView.swift
-//  RestaurantExplorer
+//  RecipeRowView.swift
+//  RecipeExplorer
 //
 //  Created by Akhil Anand Sirra on 26/11/26.
 //
@@ -8,15 +8,15 @@
 
 import SwiftUI
 
-struct RestaurantRowView: View {
+struct RecipeRowView: View {
 
-    let restaurant: Restaurant
+    let recipe: Recipe
 
     var body: some View {
 
         HStack(spacing: 12) {
 
-            AsyncImage(url: URL(string: restaurant.image)) { phase in
+            AsyncImage(url: URL(string: recipe.image)) { phase in
 
                 switch phase {
                 case .empty:
@@ -41,10 +41,10 @@ struct RestaurantRowView: View {
 
             VStack(alignment: .leading, spacing: 8) {
 
-                Text(restaurant.name)
+                Text(recipe.name)
                     .font(.headline)
 
-                Text(restaurant.cuisine)
+                Text(recipe.cuisine)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
 
@@ -53,11 +53,11 @@ struct RestaurantRowView: View {
                     Image(systemName: "star.fill")
                         .foregroundStyle(.orange)
 
-                    Text(restaurant.rating.formatted())
+                    Text(recipe.rating.formatted())
 
                     Text("|")
 
-                    Text("\(restaurant.totalTime) min")
+                    Text("\(recipe.totalTime) min")
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -70,6 +70,6 @@ struct RestaurantRowView: View {
 }
 
 #Preview {
-    RestaurantRowView(restaurant: .mock)
+    RecipeRowView(recipe: .mock)
         .padding()
 }

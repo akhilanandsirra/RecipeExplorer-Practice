@@ -1,6 +1,6 @@
 //
 //  NetworkService.swift
-//  RestaurantExplorer
+//  RecipeExplorer
 //
 //  Created by Akhil Anand Sirra on 26/11/26.
 //

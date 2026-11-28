@@ -1,6 +1,6 @@
 //
-//  RestaurantViewModel.swift
-//  RestaurantExplorer
+//  RecipeViewModel.swift
+//  RecipeExplorer
 //
 //  Created by Akhil Anand Sirra on 26/11/26.
 //
@@ -10,9 +10,9 @@ import Foundation
 import Combine
 
 @MainActor
-final class RestaurantViewModel: ObservableObject {
+final class RecipeViewModel: ObservableObject {
 
-    @Published private(set) var restaurants: [Restaurant] = []
+    @Published private(set) var recipes: [Recipe] = []
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
 
@@ -24,7 +24,7 @@ final class RestaurantViewModel: ObservableObject {
         self.networkService = networkService
     }
 
-    func fetchRestaurants() async {
+    func fetchRecipes() async {
 
         guard !isLoading else { return }
 
@@ -36,16 +36,30 @@ final class RestaurantViewModel: ObservableObject {
         }
 
         do {
-            let response = try await networkService.getData(for: RestaurantResponse.self,endPoint: endPoint)
+            let response = try await networkService.getData(for: RecipeResponse.self,endPoint: endPoint)
 
             try Task.checkCancellation()
 
-            restaurants = response.recipes
+            recipes = response.recipes
 
         } catch {
             guard !Task.isCancelled else { return }
 
             errorMessage = error.localizedDescription
+        }
+    }
+
+    // Search functionality
+    @Published var searchText = ""
+
+    var filteredRecipes: [Recipe] {
+
+        guard !searchText.isEmpty else {
+            return recipes
+        }
+
+        return recipes.filter {
+            $0.name.localizedCaseInsensitiveContains(searchText)
         }
     }
 }

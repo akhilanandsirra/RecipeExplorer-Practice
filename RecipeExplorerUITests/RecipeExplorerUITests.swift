@@ -1,13 +1,13 @@
 //
-//  RestaurantExplorerUITests.swift
-//  RestaurantExplorerUITests
+//  RecipeExplorerUITests.swift
+//  RecipeExplorerUITests
 //
 //  Created by Akhil Anand Sirra on 26/11/26.
 //
 
 import XCTest
 
-final class RestaurantExplorerUITests: XCTestCase {
+final class RecipeExplorerUITests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.
