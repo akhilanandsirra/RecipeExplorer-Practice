@@ -22,18 +22,23 @@ RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover 
 ## Features
 
 - Browse recipes on the Discover screen and pull down to refresh.
+- Tap a recipe to see its photo, cuisine, rating, and prep, cook, and total times. [RecipeDetailView.swift](RecipeExplorer/Views/RecipeDetailView.swift)
 - See a loading indicator while the initial request runs, an empty state when no recipes are returned, and a Retry button if the initial load fails.
 - Load recipe photos asynchronously and show a placeholder when an image fails to load.
 
 ## Feature practice
 
-Use the segmented control on Discover to try Search, Sort, and Cuisine independently with the same recipe data. The screenshots show each feature in its standalone Xcode preview. [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
+Use the segmented control on Discover to try Search, Sort, Cuisine, and Favorites independently with the same recipe data. The screenshots show standalone Xcode previews. [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
 
 | Feature | Implementation | Xcode preview |
 | --- | --- | --- |
 | Search | Uses `.searchable` and matches recipe names case-insensitively. [RecipeSearchView.swift](RecipeExplorer/Views/RecipeSearchView.swift) | <img src="docs/screenshots/search-dark.png" alt="Discover preview with the Search Recipes field" width="170"> |
 | Sort | Uses a menu picker for default order, rating, name, and preparation time. [RecipeSortView.swift](RecipeExplorer/Views/RecipeSortView.swift) | <img src="docs/screenshots/sort-dark.png" alt="Discover preview with the Sort By toolbar button" width="170"> |
 | Cuisine | Builds its picker options from the loaded recipes and filters by the selected cuisine. [RecipeCuisineFilterView.swift](RecipeExplorer/Views/RecipeCuisineFilterView.swift) | <img src="docs/screenshots/cuisine-dark.png" alt="Discover preview with the Cuisine toolbar button" width="170"> |
+
+### Favorites
+
+Choose **Favorites** and tap a recipe's heart to save or remove it. Turn on **Favorites only** to see saved recipes from the current recipe list. The view loads recipe IDs from `UserDefaults` and writes the updated array after every tap, so favorites survive app relaunches on the same device. [RecipeFavoritesView.swift](RecipeExplorer/Views/RecipeFavoritesView.swift)
 
 ### Study the view and view model
 

@@ -14,6 +14,7 @@ struct RecipeListView: View {
         case search = "Search"
         case sort = "Sort"
         case cuisine = "Cuisine"
+        case favorites = "Favorites"
     }
 
     @State private var feature: Feature = .search
@@ -75,6 +76,8 @@ struct RecipeListView: View {
                             RecipeSortView(recipes: viewModel.recipes)
                         case .cuisine:
                             RecipeCuisineFilterView(recipes: viewModel.recipes)
+                        case .favorites:
+                            RecipeFavoritesView(recipes: viewModel.recipes)
                         }
                     }
                     .refreshable {

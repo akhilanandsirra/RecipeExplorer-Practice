@@ -13,7 +13,14 @@ struct RecipeRowView: View {
     let recipe: Recipe
 
     var body: some View {
+        NavigationLink {
+            RecipeDetailView(recipe: recipe)
+        } label: {
+            rowContent
+        }
+    }
 
+    private var rowContent: some View {
         HStack(spacing: 12) {
 
             AsyncImage(url: URL(string: recipe.image)) { phase in
@@ -70,6 +77,9 @@ struct RecipeRowView: View {
 }
 
 #Preview {
-    RecipeRowView(recipe: .mock)
-        .padding()
+    NavigationStack {
+        List {
+            RecipeRowView(recipe: .mock)
+        }
+    }
 }
