@@ -2,18 +2,6 @@
 
 RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover screen uses the DummyJSON recipes API and shows each recipe’s photo, cuisine, rating, and combined prep and cook time.
 
-## Favorites
-
-<img src="docs/screenshots/favorites-dark.png" alt="Favorites mode with saved hearts and the Favorites only toggle" width="300">
-
-1. Select **Favorites** on Discover.
-2. Tap a recipe's heart to save it. Tap the filled heart again to remove it.
-3. Turn on **Favorites only** to show the saved recipes in the current list.
-
-The app stores an array of recipe IDs in `UserDefaults` under `favoriteRecipeIDs`. The view loads that array when it opens and saves it after every heart tap, so the selection survives app relaunches on the same device. [RecipeFavoritesView.swift](RecipeExplorer/Views/RecipeFavoritesView.swift)
-
-See the [Search, Sort, and Cuisine screenshots](#feature-practice) below.
-
 ## Run locally
 
 1. Clone the repository and open the Xcode project.
@@ -33,6 +21,10 @@ See the [Search, Sort, and Cuisine screenshots](#feature-practice) below.
 - Tap a recipe to see its photo, cuisine, rating, and prep, cook, and total times. [RecipeDetailView.swift](RecipeExplorer/Views/RecipeDetailView.swift)
 - See a loading indicator while the initial request runs, an empty state when no recipes are returned, and a Retry button if the initial load fails.
 - Load recipe photos asynchronously and show a placeholder when an image fails to load.
+
+- **Favorites.** In Discover, select **Favorites** and tap a recipe’s heart to save or remove it. Turn on **Favorites only** to show saved recipes from the current list. The view saves recipe IDs in `UserDefaults` under `favoriteRecipeIDs`, so favorites survive app relaunches. [RecipeFavoritesView.swift](RecipeExplorer/Views/RecipeFavoritesView.swift)
+
+  <img src="docs/screenshots/favorites-dark.png" alt="Favorites mode with saved hearts and the Favorites only toggle" width="300">
 
 ## Feature practice
 
