@@ -22,10 +22,6 @@ RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover 
 - See a loading indicator while the initial request runs, an empty state when no recipes are returned, and a Retry button if the initial load fails.
 - Load recipe photos asynchronously and show a placeholder when an image fails to load.
 
-- **Favorites.** In Discover, select **Favorites** and tap a recipe’s heart to save or remove it. Turn on **Favorites only** to show saved recipes from the current list. The view saves recipe IDs in `UserDefaults` under `favoriteRecipeIDs`, so favorites survive app relaunches. [RecipeFavoritesView.swift](RecipeExplorer/Views/RecipeFavoritesView.swift)
-
-  <img src="docs/screenshots/favorites-dark.png" alt="Favorites mode with saved hearts and the Favorites only toggle" width="300">
-
 ## Feature practice
 
 Use the segmented control on Discover to try each feature independently with the same recipe data. The screenshots are Xcode previews populated with sample recipes and photos. [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
@@ -35,6 +31,7 @@ Use the segmented control on Discover to try each feature independently with the
 | Search | Uses `.searchable` and matches recipe names case-insensitively. [RecipeSearchView.swift](RecipeExplorer/Views/RecipeSearchView.swift) | <img src="docs/screenshots/search-dark.png" alt="Search mode with sample recipes and the Search Recipes field" width="240"> |
 | Sort | Uses a menu picker for default order, rating, name, and preparation time. [RecipeSortView.swift](RecipeExplorer/Views/RecipeSortView.swift) | <img src="docs/screenshots/sort-dark.png" alt="Sort mode showing recipes in alphabetical order and the Sort By button" width="240"> |
 | Cuisine | Builds its picker options from the loaded recipes and filters by the selected cuisine. [RecipeCuisineFilterView.swift](RecipeExplorer/Views/RecipeCuisineFilterView.swift) | <img src="docs/screenshots/cuisine-dark.png" alt="Cuisine mode showing several cuisines and the filter button" width="240"> |
+| Favorites | Tap a recipe’s heart to save or remove it. Turn on **Favorites only** to show saved recipes. Recipe IDs are stored in `UserDefaults` under `favoriteRecipeIDs` and restored after relaunch. [RecipeFavoritesView.swift](RecipeExplorer/Views/RecipeFavoritesView.swift) | <img src="docs/screenshots/favorites-dark.png" alt="Favorites mode with saved hearts and the Favorites only toggle" width="240"> |
 
 ### Study the view and view model
 
