@@ -10,6 +10,7 @@ struct RecipeFavoritesView: View {
     @State private var favoriteIDs = UserDefaults.standard.array(forKey: favoritesKey) as? [Int] ?? []
     @State private var favoritesOnly = false
 
+    // Compare saved IDs with the fetched list to decide which rows to show.
     private var visibleRecipes: [Recipe] {
         guard favoritesOnly else { return recipes }
         return recipes.filter { favoriteIDs.contains($0.id) }
@@ -36,6 +37,7 @@ struct RecipeFavoritesView: View {
                             .foregroundStyle(.red)
                             .frame(minWidth: 44, minHeight: 44)
                     }
+                    // Give the heart its own tap action alongside the row's navigation link.
                     .buttonStyle(.borderless)
                     .accessibilityLabel(
                         isFavorite ? "Remove \(recipe.name) from favorites" : "Add \(recipe.name) to favorites"

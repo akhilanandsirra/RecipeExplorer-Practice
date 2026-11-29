@@ -29,6 +29,7 @@ struct RecipeListView: View {
 
             Group {
 
+                // Loading and error replace the screen only while the recipe list is empty.
                 if viewModel.isLoading &&
                     viewModel.recipes.isEmpty {
 

@@ -28,11 +28,14 @@ final class RecipeViewModel: ObservableObject {
 
     func fetchRecipes() async {
 
+        // Opening the screen, refreshing, and retrying all use this method.
+        // The guard keeps those triggers from starting overlapping requests.
         guard !isLoading else { return }
 
         isLoading = true
         errorMessage = nil
 
+        // Clear the loading state on success, failure, or cancellation.
         defer {
             isLoading = false
         }
@@ -40,6 +43,7 @@ final class RecipeViewModel: ObservableObject {
         do {
             let response = try await networkService.getData(for: RecipeResponse.self,endPoint: endPoint)
 
+            // A cancelled request should leave the currently displayed recipes intact.
             try Task.checkCancellation()
 
             recipes = response.recipes

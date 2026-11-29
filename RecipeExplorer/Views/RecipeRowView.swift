@@ -13,6 +13,7 @@ struct RecipeRowView: View {
     let recipe: Recipe
 
     var body: some View {
+        // Use the same detail destination wherever this shared row appears.
         NavigationLink {
             RecipeDetailView(recipe: recipe)
         } label: {
@@ -23,6 +24,7 @@ struct RecipeRowView: View {
     private var rowContent: some View {
         HStack(spacing: 12) {
 
+            // The phase tells us whether to show a spinner, a photo, or a fallback.
             AsyncImage(url: URL(string: recipe.image)) { phase in
 
                 switch phase {

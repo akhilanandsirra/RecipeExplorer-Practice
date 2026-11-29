@@ -31,6 +31,7 @@ struct RecipePaginationView: View {
             }
         }
         .listStyle(.plain)
+        // Opening Pages starts the first request. The footer button starts later ones.
         .task {
             await viewModel.loadNextPage()
         }
