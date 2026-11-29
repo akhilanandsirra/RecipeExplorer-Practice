@@ -21,9 +21,31 @@ RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover 
 
 ## Features
 
-- Browse and search recipes by name on the Discover screen, and pull down to refresh.
+- Browse recipes on the Discover screen and pull down to refresh.
 - See a loading indicator while the initial request runs, an empty state when no recipes are returned, and a Retry button if the initial load fails.
 - Load recipe photos asynchronously and show a placeholder when an image fails to load.
+
+## Feature practice
+
+Use the segmented control on Discover to try Search, Sort, and Cuisine independently with the same recipe data. The screenshots show each feature in its standalone Xcode preview. [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
+
+| Feature | Implementation | Xcode preview |
+| --- | --- | --- |
+| Search | Uses `.searchable` and matches recipe names case-insensitively. [RecipeSearchView.swift](RecipeExplorer/Views/RecipeSearchView.swift) | <img src="docs/screenshots/search-dark.png" alt="Discover preview with the Search Recipes field" width="170"> |
+| Sort | Uses a menu picker for default order, rating, name, and preparation time. [RecipeSortView.swift](RecipeExplorer/Views/RecipeSortView.swift) | <img src="docs/screenshots/sort-dark.png" alt="Discover preview with the Sort By toolbar button" width="170"> |
+| Cuisine | Builds its picker options from the loaded recipes and filters by the selected cuisine. [RecipeCuisineFilterView.swift](RecipeExplorer/Views/RecipeCuisineFilterView.swift) | <img src="docs/screenshots/cuisine-dark.png" alt="Discover preview with the Cuisine toolbar button" width="170"> |
+
+### Study the view and view model
+
+Start with each feature's `@State` property, follow the binding from the search field or picker, then read the computed property that supplies the list. The source comments identify the SwiftUI code and the state and list logic you could move into a view model if multiple screens needed them.
+
+The shared view model owns fetching, the loaded recipes, and the loading and error states. The Discover view observes those values and passes the loaded recipes to the selected practice view. [RecipeViewModel.swift](RecipeExplorer/ViewModels/RecipeViewModel.swift) · [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
+
+## Unit tests
+
+Press **⌘U** in Xcode to run the test suite.
+
+`testFetchRecipesSuccess()` injects a JSON response through `MockNetworkService`. It verifies that fetching publishes one recipe with the expected name and total preparation and cooking time, finishes loading, and reports no error. [RecipeViewModelTests.swift](RecipeExplorerTests/RecipeViewModelTests.swift) · [MockNetworkService.swift](RecipeExplorer/Services/MockNetworkService.swift)
 
 ## Architecture
 

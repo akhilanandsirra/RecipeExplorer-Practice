@@ -12,10 +12,12 @@ import Combine
 @MainActor
 final class RecipeViewModel: ObservableObject {
 
+    // Shared screen state. The views observe these values, and fetchRecipes updates them.
     @Published private(set) var recipes: [Recipe] = []
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
 
+    // The view model coordinates fetching. The injected service handles the request and decoding.
     private let networkService: NetworkServiceProtocol
 
     private let endPoint = "https://dummyjson.com/recipes"
@@ -46,20 +48,6 @@ final class RecipeViewModel: ObservableObject {
             guard !Task.isCancelled else { return }
 
             errorMessage = error.localizedDescription
-        }
-    }
-
-    // Search functionality
-    @Published var searchText = ""
-
-    var filteredRecipes: [Recipe] {
-
-        guard !searchText.isEmpty else {
-            return recipes
-        }
-
-        return recipes.filter {
-            $0.name.localizedCaseInsensitiveContains(searchText)
         }
     }
 }

@@ -10,6 +10,15 @@ import SwiftUI
 
 struct RecipeListView: View {
 
+    private enum Feature: String, CaseIterable {
+        case search = "Search"
+        case sort = "Sort"
+        case cuisine = "Cuisine"
+    }
+
+    @State private var feature: Feature = .search
+
+    // The parent view owns the view model so each practice screen uses the same fetched data.
     @StateObject private var viewModel = RecipeViewModel(networkService: NetworkService())
 
     var body: some View {
@@ -48,23 +57,26 @@ struct RecipeListView: View {
 
                 } else {
 
-//                    List(viewModel.recipes) { recipe in
-//                        RecipeRowView(recipe: recipe)
-//                    }
-//                    .listStyle(.plain)
-//                    .refreshable {
-//                        await viewModel.fetchRecipes()
-//                    }
+                    VStack(spacing: 0) {
+                        Picker("Practice feature", selection: $feature) {
+                            ForEach(Feature.allCases, id: \.self) { feature in
+                                Text(feature.rawValue).tag(feature)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .padding(.horizontal)
+                        .padding(.vertical, 8)
 
-                    // Search functionality
-                    List(viewModel.filteredRecipes) { recipe in
-                        RecipeRowView(recipe: recipe)
+                        // Pass the recipe array into the selected feature view.
+                        switch feature {
+                        case .search:
+                            RecipeSearchView(recipes: viewModel.recipes)
+                        case .sort:
+                            RecipeSortView(recipes: viewModel.recipes)
+                        case .cuisine:
+                            RecipeCuisineFilterView(recipes: viewModel.recipes)
+                        }
                     }
-                    .listStyle(.plain)
-                    .searchable(
-                        text: $viewModel.searchText,
-                        prompt: "Search Recipes"
-                    )
                     .refreshable {
                         await viewModel.fetchRecipes()
                     }
