@@ -1,10 +1,18 @@
-# RecipeExplorer
+# RecipeExplorer Practice
 
 RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover screen uses the DummyJSON recipes API and shows each recipe’s photo, cuisine, rating, and combined prep and cook time.
 
-## Preview
+## Favorites
 
-<img src="docs/screenshots/discover-dark.png" alt="Discover screen in dark mode showing recipes with photos, cuisines, ratings, and cooking times" width="300">
+<img src="docs/screenshots/favorites-dark.png" alt="Favorites mode with saved hearts and the Favorites only toggle" width="300">
+
+1. Select **Favorites** on Discover.
+2. Tap a recipe's heart to save it. Tap the filled heart again to remove it.
+3. Turn on **Favorites only** to show the saved recipes in the current list.
+
+The app stores an array of recipe IDs in `UserDefaults` under `favoriteRecipeIDs`. The view loads that array when it opens and saves it after every heart tap, so the selection survives app relaunches on the same device. [RecipeFavoritesView.swift](RecipeExplorer/Views/RecipeFavoritesView.swift)
+
+See the [Search, Sort, and Cuisine screenshots](#feature-practice) below.
 
 ## Run locally
 
@@ -28,17 +36,13 @@ RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover 
 
 ## Feature practice
 
-Use the segmented control on Discover to try Search, Sort, Cuisine, and Favorites independently with the same recipe data. The screenshots show standalone Xcode previews. [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
+Use the segmented control on Discover to try each feature independently with the same recipe data. The screenshots are Xcode previews populated with sample recipes and photos. [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
 
 | Feature | Implementation | Xcode preview |
 | --- | --- | --- |
-| Search | Uses `.searchable` and matches recipe names case-insensitively. [RecipeSearchView.swift](RecipeExplorer/Views/RecipeSearchView.swift) | <img src="docs/screenshots/search-dark.png" alt="Discover preview with the Search Recipes field" width="170"> |
-| Sort | Uses a menu picker for default order, rating, name, and preparation time. [RecipeSortView.swift](RecipeExplorer/Views/RecipeSortView.swift) | <img src="docs/screenshots/sort-dark.png" alt="Discover preview with the Sort By toolbar button" width="170"> |
-| Cuisine | Builds its picker options from the loaded recipes and filters by the selected cuisine. [RecipeCuisineFilterView.swift](RecipeExplorer/Views/RecipeCuisineFilterView.swift) | <img src="docs/screenshots/cuisine-dark.png" alt="Discover preview with the Cuisine toolbar button" width="170"> |
-
-### Favorites
-
-Choose **Favorites** and tap a recipe's heart to save or remove it. Turn on **Favorites only** to see saved recipes from the current recipe list. The view loads recipe IDs from `UserDefaults` and writes the updated array after every tap, so favorites survive app relaunches on the same device. [RecipeFavoritesView.swift](RecipeExplorer/Views/RecipeFavoritesView.swift)
+| Search | Uses `.searchable` and matches recipe names case-insensitively. [RecipeSearchView.swift](RecipeExplorer/Views/RecipeSearchView.swift) | <img src="docs/screenshots/search-dark.png" alt="Search mode with sample recipes and the Search Recipes field" width="240"> |
+| Sort | Uses a menu picker for default order, rating, name, and preparation time. [RecipeSortView.swift](RecipeExplorer/Views/RecipeSortView.swift) | <img src="docs/screenshots/sort-dark.png" alt="Sort mode showing recipes in alphabetical order and the Sort By button" width="240"> |
+| Cuisine | Builds its picker options from the loaded recipes and filters by the selected cuisine. [RecipeCuisineFilterView.swift](RecipeExplorer/Views/RecipeCuisineFilterView.swift) | <img src="docs/screenshots/cuisine-dark.png" alt="Cuisine mode showing several cuisines and the filter button" width="240"> |
 
 ### Study the view and view model
 
