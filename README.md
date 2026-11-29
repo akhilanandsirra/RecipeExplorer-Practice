@@ -2,6 +2,12 @@
 
 RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover screen uses the DummyJSON recipes API and shows each recipe’s photo, cuisine, rating, and combined prep and cook time.
 
+## Screenshots
+
+| Discover | Recipe Details |
+| --- | --- |
+| <img src="docs/screenshots/discover-dark.png" alt="Discover showing loaded recipe photos and the six practice modes" width="240"> | <img src="docs/screenshots/detail-dark.png" alt="Recipe Details showing a loaded pizza photo, cuisine, rating, and cooking times" width="240"> |
+
 ## Run locally
 
 1. Clone the repository and open the Xcode project.
@@ -24,16 +30,16 @@ RecipeExplorer is a SwiftUI practice project for browsing recipes. The Discover 
 
 ## Feature practice
 
-Use the segmented control on Discover to try each feature independently with the same recipe data. The screenshots are Xcode previews populated with sample recipes and photos. [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
+Use the segmented control on Discover to try each feature independently with the same recipe data. The screenshots show the app running on an iPhone 15 Pro Max simulator after the photos loaded. [RecipeListView.swift](RecipeExplorer/Views/RecipeListView.swift)
 
-| Feature | Implementation | Xcode preview |
+| Feature | Implementation | Screenshot |
 | --- | --- | --- |
-| Search | Uses `.searchable` and matches recipe names case-insensitively. [RecipeSearchView.swift](RecipeExplorer/Views/RecipeSearchView.swift) | <img src="docs/screenshots/search-dark.png" alt="Search mode with sample recipes and the Search Recipes field" width="240"> |
+| Search | Uses `.searchable` and matches recipe names case-insensitively. [RecipeSearchView.swift](RecipeExplorer/Views/RecipeSearchView.swift) | <img src="docs/screenshots/search-dark.png" alt="Search results for pizza with the recipe photo loaded" width="240"> |
 | Sort | Uses a menu picker for default order, rating, name, and preparation time. [RecipeSortView.swift](RecipeExplorer/Views/RecipeSortView.swift) | <img src="docs/screenshots/sort-dark.png" alt="Sort mode showing recipes in alphabetical order and the Sort By button" width="240"> |
-| Cuisine | Builds its picker options from the loaded recipes and filters by the selected cuisine. [RecipeCuisineFilterView.swift](RecipeExplorer/Views/RecipeCuisineFilterView.swift) | <img src="docs/screenshots/cuisine-dark.png" alt="Cuisine mode showing several cuisines and the filter button" width="240"> |
+| Cuisine | Builds its picker options from the loaded recipes and filters by the selected cuisine. [RecipeCuisineFilterView.swift](RecipeExplorer/Views/RecipeCuisineFilterView.swift) | <img src="docs/screenshots/cuisine-dark.png" alt="Cuisine mode filtered to Italian recipes with photos" width="240"> |
 | Favorites | Tap a recipe’s heart to save or remove it. Turn on **Favorites only** to show saved recipes. Recipe IDs are stored in `UserDefaults` under `favoriteRecipeIDs` and restored after relaunch. [RecipeFavoritesView.swift](RecipeExplorer/Views/RecipeFavoritesView.swift) | <img src="docs/screenshots/favorites-dark.png" alt="Favorites mode with saved hearts and the Favorites only toggle" width="240"> |
-| Pagination | Select **Pages** to load the first 10 recipes. Scroll to the bottom and tap **Load More** to append the next batch. If a request fails, **Retry** requests the same page and keeps the recipes already loaded. [RecipePaginationView.swift](RecipeExplorer/Views/RecipePaginationView.swift) · [RecipePaginationViewModel.swift](RecipeExplorer/ViewModels/RecipePaginationViewModel.swift) | <img src="docs/screenshots/pagination-dark.png" alt="Pagination preview with sample recipes and the Load More button" width="240"> |
-| Image caching | Select **Cache** on Discover and scroll down, then back up. This mode uses a dedicated row that checks an in-memory `NSCache` for the thumbnail URL before downloading. It saves successful downloads for reuse during the app session. [RecipeCacheView.swift](RecipeExplorer/Views/RecipeCacheView.swift) · [CachedRecipeRowView.swift](RecipeExplorer/Views/CachedRecipeRowView.swift) · [CachedRecipeImage.swift](RecipeExplorer/Views/CachedRecipeImage.swift) | |
+| Pagination | Select **Pages** to load the first 10 recipes. Scroll to the bottom and tap **Load More** to append the next batch. If a request fails, **Retry** requests the same page and keeps the recipes already loaded. [RecipePaginationView.swift](RecipeExplorer/Views/RecipePaginationView.swift) · [RecipePaginationViewModel.swift](RecipeExplorer/ViewModels/RecipePaginationViewModel.swift) | <img src="docs/screenshots/pagination-dark.png" alt="Bottom of the first recipe page with loaded photos and the Load More button" width="240"> |
+| Image caching | Select **Cache** on Discover and scroll down, then back up. This mode uses a dedicated row that checks an in-memory `NSCache` for the thumbnail URL before downloading. It saves successful downloads for reuse during the app session. [RecipeCacheView.swift](RecipeExplorer/Views/RecipeCacheView.swift) · [CachedRecipeRowView.swift](RecipeExplorer/Views/CachedRecipeRowView.swift) · [CachedRecipeImage.swift](RecipeExplorer/Views/CachedRecipeImage.swift) | <img src="docs/screenshots/cache-dark.png" alt="Cache mode with loaded recipe thumbnails" width="240"> |
 
 ### Study the view and view model
 
